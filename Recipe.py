@@ -1,0 +1,45 @@
+import Ingredient
+
+
+class Recipe:
+    def __init__(self, title: str, ingredients: list):
+        self.title = title
+        self.ingredients = ingredients
+
+    def add_ingredient(self, ingredient: Ingredient) -> None:
+        if ingredient in self.ingredients:
+            for elem in self.ingredients:
+                if elem == ingredient:
+                    elem += ingredient
+        else:
+            self.ingredients.append(ingredient)
+
+    @staticmethod
+    def is_valid_ratio(ratio) -> bool:
+        try:
+            ratio = float(ratio)
+        except (ValueError, TypeError):
+            return False
+
+        if ratio > 0:
+            return True
+        return False
+
+    def scale(self, ratio: float):
+        if self.is_valid_ratio(ratio):
+            temp_list = list()
+            for elem in self.ingredients:
+                temp_list.append(Ingredient.Ingredient(elem.name, elem.quantity * ratio, elem.unit))
+            return Recipe(self.title, temp_list)
+        else:
+            print("Пропорция должна быть положительным числом")
+            return self
+
+    def __len__(self):
+        return len(set(self.ingredients))
+
+    def __str__(self):
+        res = self.title + "\n"
+        for elem in self.ingredients:
+            res += str(elem) + "\n"
+        return res
