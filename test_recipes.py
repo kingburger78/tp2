@@ -29,3 +29,26 @@ class TestIngredient:
         i1 = Ingredient("Мука", 500.0, "г")
         i2 = Ingredient("Мука", 500.0, "кг")
         assert i1 != i2
+
+
+class TestRecipe:
+    def test_creation(self):
+        ingredients = [Ingredient("Мука", 500, "г")]
+        recipe = Recipe("Мука", ingredients)
+        assert recipe.title == "Мука"
+        assert len(recipe.ingredients) == 1
+
+    def test_add_ingredient_new(self):
+        recipe = Recipe("Мука", [])
+        ingredient = Ingredient("Мука", 500, "г")
+        recipe.add_ingredient(ingredient)
+        assert len(recipe.ingredients) == 1
+        assert recipe.ingredients[0].quantity == 500
+
+    def test_add_ingredient_existing(self):
+        ingredients = [Ingredient("Мука", 500, "г")]
+        recipe = Recipe("Мука", ingredients)
+        new_ingredient = Ingredient("Мука", 100, "г")
+        recipe.add_ingredient(new_ingredient)
+        assert len(recipe.ingredients) == 1
+        assert recipe.ingredients[0].quantity == 600

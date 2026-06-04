@@ -22,5 +22,5 @@ class Ingredient:
         return f"Ingredient('{self.name}', {self.quantity}, '{self.unit}')"
 
     def __eq__(self, other) -> bool:
-        return self.name == other.unit and self.unit == other.unit
+        return self.name == other.name and self.unit == other.unit
 

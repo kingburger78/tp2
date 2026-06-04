@@ -7,11 +7,13 @@ class Recipe:
         self.ingredients = ingredients
 
     def add_ingredient(self, ingredient: Ingredient) -> None:
-        if ingredient in self.ingredients:
-            for elem in self.ingredients:
-                if elem == ingredient:
-                    elem += ingredient
-        else:
+        exists = False
+        for elem in self.ingredients:
+            if elem == ingredient:
+                elem.quantity += ingredient.quantity
+                exists = True
+                break
+        if not exists:
             self.ingredients.append(ingredient)
 
     @staticmethod
