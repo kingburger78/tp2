@@ -21,11 +21,11 @@ class Recipe:
         try:
             ratio = float(ratio)
         except (ValueError, TypeError):
-            return False
+            raise ValueError("Пропорция должна быть числом")
 
-        if ratio > 0:
-            return True
-        return False
+        if ratio <= 0:
+            raise ValueError("Пропорция должна быть положительным числом")
+        return True
 
     def scale(self, ratio: float):
         if self.is_valid_ratio(ratio):
@@ -33,12 +33,13 @@ class Recipe:
             for elem in self.ingredients:
                 temp_list.append(Ingredient.Ingredient(elem.name, elem.quantity * ratio, elem.unit))
             return Recipe(self.title, temp_list)
-        else:
-            print("Пропорция должна быть положительным числом")
-            return self
+        return self
 
     def __len__(self):
-        return len(set(self.ingredients))
+        unique = set()
+        for elem in self.ingredients:
+            unique.add((elem.name, elem.unit))
+        return len(unique)
 
     def __str__(self):
         res = self.title + "\n"

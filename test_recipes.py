@@ -52,3 +52,34 @@ class TestRecipe:
         recipe.add_ingredient(new_ingredient)
         assert len(recipe.ingredients) == 1
         assert recipe.ingredients[0].quantity == 600
+
+    def test_scale_new_object(self):
+        ingredients = [Ingredient("Мука", 500, "г")]
+        recipe = Recipe("Мука", ingredients)
+        scaled_recipe = recipe.scale(2)
+        assert scaled_recipe is not recipe
+        assert recipe.ingredients[0].quantity == 500
+        assert scaled_recipe.ingredients[0].quantity == 1000
+
+    def test_scale_multiple(self):
+        ingredients = [Ingredient("Мука", 500, "г"), Ingredient("Вода", 200, "мл")]
+        recipe = Recipe("Мука", ingredients)
+        scaled = recipe.scale(1.5)
+        assert scaled.ingredients[0].quantity == 750
+        assert scaled.ingredients[1].quantity == 300
+
+    def test_scale_invalid_ratio(self):
+        ingredients = [Ingredient("Мука", 500, "г")]
+        recipe = Recipe("Мука", ingredients)
+        with pytest.raises(ValueError):
+            recipe.scale(-1)
+
+    def test_len(self):
+        ingredients = [
+            Ingredient("Мука", 500, "г"),
+            Ingredient("Мука", 100, "г"),
+            Ingredient("Вода", 200, "мл"),
+            Ingredient("Сахар", 3000, "г")
+        ]
+        recipe = Recipe("Сахарный угар", ingredients)
+        assert len(recipe) == 3
